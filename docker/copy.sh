@@ -9,9 +9,8 @@ usage() {
 
 # copy sql
 echo "begin copy sql "
-mkdir -p ./mysql/db
-cp ../sql/ry_20230706.sql ./mysql/db
-cp ../sql/ry_config_20220929.sql ./mysql/db
+cp ../sql/ry_20240629.sql ./mysql/db
+cp ../sql/ry_config_20240902.sql ./mysql/db
 
 # copy html
 echo "begin copy html "
