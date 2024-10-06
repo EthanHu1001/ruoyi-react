@@ -1,8 +1,9 @@
-import { request } from '@umijs/max'; 
+import { request } from '@umijs/max';
+import { downLoadXlsx } from '@/utils/downloadfile';
 
 /**
  * 定时任务调度 API
- * 
+ *
  * @author whiteshader@163.com
  * @date 2023-02-07
  */
@@ -55,11 +56,8 @@ export async function removeJob(ids: string) {
 }
 
 // 导出定时任务调度
-export function exportJob(params?: API.Monitor.JobListParams) { 
-  return request<API.Result>(`/api/schedule/job/export`, {
-    method: 'GET',
-    params
-  });
+export function exportJob(params?: API.Monitor.JobListParams) {
+  return downLoadXlsx(`/api/schedule/job/export`, { params }, `job_${new Date().getTime()}.xlsx`);
 }
 
 // 定时任务立即执行一次
